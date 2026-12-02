@@ -45,6 +45,9 @@ export async function loadGame() {
     });
     db.close();
   } catch {
+    payload = null;
+  }
+  if (!payload) {
     const raw = localStorage.getItem("fanix-industry-empire-save");
     payload = raw ? JSON.parse(raw) : null;
   }
