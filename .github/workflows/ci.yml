@@ -1,0 +1,35 @@
+name: FANIX INDUSTRY EMPIRE CI
+
+on:
+  push:
+    branches: [fanix-industry-empire]
+  pull_request:
+    branches: [fanix-industry-empire]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Run unit tests
+        run: npm test
+      - name: Build production bundle
+        run: npm run build
+      - name: Upload playable web build
+        uses: actions/upload-artifact@v4
+        with:
+          name: FANIX-INDUSTRY-EMPIRE-web
+          path: dist/
+          if-no-files-found: error
