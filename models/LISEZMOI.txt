@@ -1,0 +1,2 @@
+Dossier facultatif pour ranger ton modele .gguf.
+FANIX peut utiliser un modele place n'importe ou sur le PC (bouton "Selectionner mon modele").
