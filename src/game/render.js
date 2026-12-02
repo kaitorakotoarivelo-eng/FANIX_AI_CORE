@@ -19,8 +19,10 @@ export function gridToScreen(x, y, originX, originY) {
 }
 
 export function screenToGrid(px, py, originX, originY) {
+  // The isometric tile's logical point is its top vertex; the visible diamond
+  // is centered half a tile lower, so compensate before applying the inverse.
   const dx = (px - originX) / (TILE_W / 2);
-  const dy = (py - originY) / (TILE_H / 2);
+  const dy = (py - originY - TILE_H / 2) / (TILE_H / 2);
   return { x: Math.floor((dx + dy) / 2), y: Math.floor((dy - dx) / 2) };
 }
 
