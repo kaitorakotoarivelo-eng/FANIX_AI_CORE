@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1118" />
+    <meta name="description" content="FANIX INDUSTRY EMPIRE — build your industrial empire." />
+    <title>FANIX INDUSTRY EMPIRE</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="FANIX INDUSTRY EMPIRE">
+          <span class="brand-mark">F</span>
+          <span><strong>FANIX</strong><small>INDUSTRY EMPIRE</small></span>
+        </a>
+        <div class="top-status"><span class="live-dot"></span><span id="status-text">USINE EN ACTIVITÉ</span><span class="divider"></span><span id="day-label">JOUR 1 · 08:00</span></div>
+        <div class="top-actions">
+          <button class="icon-button" id="save-btn" title="Sauvegarder">↧ <span>Sauver</span></button>
+          <button class="icon-button" id="load-btn" title="Charger">↥ <span>Charger</span></button>
+          <button class="icon-button" id="pause-btn" title="Pause">Ⅱ <span>Pause</span></button>
+        </div>
+      </header>
+
+      <section class="metrics" aria-label="Indicateurs de l'usine">
+        <article class="metric-card money-card"><span class="metric-label">TRÉSORERIE</span><strong id="money-value">¥ 150 000</strong><small id="income-label">Capital de départ</small></article>
+        <article class="metric-card"><span class="metric-label">PRODUCTION</span><strong id="production-value">0 <small>unités/min</small></strong><small>Composants terminés</small></article>
+        <article class="metric-card"><span class="metric-label">STOCK MATIÈRES</span><strong id="ore-value">10 <small>minerai</small></strong><small id="metal-value">0 métal · 0 composants</small></article>
+        <article class="metric-card"><span class="metric-label">ÉTAT DE L'USINE</span><strong class="healthy" id="factory-status">Opérationnelle</strong><small id="machine-count">1 machine installée</small></article>
+      </section>
+
+      <main class="workspace">
+        <aside class="sidebar left-panel">
+          <div class="panel-heading"><div><span class="eyebrow">GESTION</span><h2>Construction</h2></div><span class="panel-icon">⌘</span></div>
+          <p class="panel-description">Choisis une installation, puis clique sur une case libre de ton terrain.</p>
+          <div class="build-list" id="build-list">
+            <button class="build-card selected" data-build="mine">
+              <span class="build-icon mine-icon">⛏</span><span class="build-copy"><strong>Mine de surface</strong><small>Extrait du minerai</small><em>Déjà installée</em></span><span class="build-cost">—</span>
+            </button>
+            <button class="build-card" data-build="furnace">
+              <span class="build-icon furnace-icon">♨</span><span class="build-copy"><strong>Four industriel</strong><small>3 minerai → 2 métal</small><em>Production · 6 s</em></span><span class="build-cost">¥35k</span>
+            </button>
+            <button class="build-card" data-build="press">
+              <span class="build-icon press-icon">▤</span><span class="build-copy"><strong>Presse mécanique</strong><small>2 métal → 1 composant</small><em>Production · 5 s</em></span><span class="build-cost">¥55k</span>
+            </button>
+          </div>
+          <div class="panel-tip"><span>ⓘ</span><p><strong>Conseil de production</strong>Installe un four, puis une presse. Les composants seront vendus automatiquement.</p></div>
+          <div class="selection-info" id="selection-info"><span class="eyebrow">SÉLECTION</span><strong>Aucune machine sélectionnée</strong><small>Choisis une machine sur la carte pour voir ses détails.</small></div>
+        </aside>
+
+        <section class="factory-panel">
+          <div class="factory-toolbar">
+            <div><span class="eyebrow">SITE INDUSTRIEL · ZONE A</span><h1>Atelier de Rongcheng</h1></div>
+            <div class="zoom-controls"><button id="speed-1" class="speed-button active">1×</button><button id="speed-2" class="speed-button">2×</button><button id="speed-3" class="speed-button">3×</button></div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="factory-canvas" aria-label="Carte isométrique de l'usine"></canvas>
+            <div class="map-legend"><span><i class="legend-dot ore"></i>Extraction</span><span><i class="legend-dot process"></i>Transformation</span><span><i class="legend-dot empty"></i>Terrain libre</span></div>
+            <div class="map-hint" id="map-hint">SÉLECTIONNE UNE MACHINE POUR CONSTRUIRE</div>
+          </div>
+          <div class="factory-footer"><span><i class="live-dot"></i> SIMULATION LOCALE</span><span id="grid-label">GRILLE 12 × 10</span><span id="save-state">Sauvegarde locale disponible</span></div>
+        </section>
+
+        <aside class="sidebar right-panel">
+          <div class="panel-heading"><div><span class="eyebrow">CHAÎNE INDUSTRIELLE</span><h2>Production</h2></div><span class="panel-icon">▥</span></div>
+          <div class="flow-list">
+            <div class="flow-step"><span class="flow-number">01</span><span class="flow-symbol">⛏</span><span><strong>Minerai brut</strong><small>Extraction de la mine</small></span><b id="flow-ore">10</b></div>
+            <div class="flow-connector"></div>
+            <div class="flow-step"><span class="flow-number">02</span><span class="flow-symbol">♨</span><span><strong>Métal raffiné</strong><small>Transformation au four</small></span><b id="flow-metal">0</b></div>
+            <div class="flow-connector"></div>
+            <div class="flow-step"><span class="flow-number">03</span><span class="flow-symbol">▤</span><span><strong>Composants</strong><small>Assemblage mécanique</small></span><b id="flow-parts">0</b></div>
+          </div>
+          <div class="market-card"><div class="market-title"><span class="eyebrow">MARCHÉ LOCAL</span><span class="market-open">● OUVERT</span></div><div class="market-product"><span class="product-chip">◆</span><span><strong>Composant standard</strong><small>Prix de vente actuel</small></span><b>¥1 250</b></div><p>Les composants terminés sont expédiés automatiquement par lots.</p></div>
+          <div class="objectives"><span class="eyebrow">PREMIER CONTRAT</span><h3>Ouvrir la ligne de production</h3><div class="objective-row"><span id="objective-furnace" class="objective-check">○</span><span>Installer un four industriel</span></div><div class="objective-row"><span id="objective-press" class="objective-check">○</span><span>Installer une presse mécanique</span></div><div class="objective-reward">RÉCOMPENSE <strong>¥25 000</strong></div></div>
+        </aside>
+      </main>
+      <footer class="bottom-bar"><span>FANIX INDUSTRY EMPIRE <b>PRE-ALPHA 0.1.0</b></span><span>Conçu pour PC · Sauvegarde sur cet appareil</span><span id="notice" role="status">Bienvenue, directeur. Ton premier atelier t'attend.</span></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
