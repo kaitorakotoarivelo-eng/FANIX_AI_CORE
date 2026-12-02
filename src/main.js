@@ -28,10 +28,12 @@ function updateUI() {
   document.querySelector("#flow-metal").textContent = state.inventory.metal;
   document.querySelector("#flow-parts").textContent = state.inventory.parts;
   document.querySelector("#machine-count").textContent = `${state.buildings.length} machine(s) installée(s)`;
-  const day = Math.floor(state.elapsedSeconds / 120) + 1;
-  const minute = Math.floor((state.elapsedSeconds % 120) / 2);
-  const hour = 8 + Math.floor(minute / 60);
-  document.querySelector("#day-label").textContent = `JOUR ${day} · ${String(hour).padStart(2,"0")}:${String(minute % 60).padStart(2,"0")}`;
+  const gameMinutes = 8 * 60 + state.elapsedSeconds * 12;
+  const day = Math.floor(gameMinutes / 1440) + 1;
+  const clock = gameMinutes % 1440;
+  const hour = Math.floor(clock / 60);
+  const minute = clock % 60;
+  document.querySelector("#day-label").textContent = `JOUR ${day} · ${String(hour).padStart(2,"0")}:${String(minute).padStart(2,"0")}`;
   document.querySelector("#status-text").textContent = state.paused ? "SIMULATION EN PAUSE" : "USINE EN ACTIVITÉ";
   document.querySelector("#pause-btn").innerHTML = state.paused ? "▶ <span>Reprendre</span>" : "Ⅱ <span>Pause</span>";
   document.querySelector("#objective-furnace").textContent = state.buildings.some((b) => b.type === "furnace") ? "✓" : "○";
